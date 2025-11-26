@@ -1,0 +1,45 @@
+﻿@model List<MVC.Models.Post>
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title></title>
+</head>
+<body>
+    <div>
+        <h2>API Data</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>API Id</th>
+                    <th>Title</th>
+                    <th>Body</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+            {
+                <tr>
+                    <td>@p.ApiId</td>
+                    <td>@p.Title</td>
+                    <td>@p.Body</td>
+                    <td>
+                        <form method="post" action="/Home/SaveRecord">
+                            <input type="hidden" name="ApiId" value="@p.ApiId"/>
+                            <input type="hidden" name="Title" value="@p.Title"/>
+                            <input type="hidden" name="Body" value="@p.Body"/>
+                            <button type="submit">Save</button>
+
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    
+    </div>
+</body>
+</html>
