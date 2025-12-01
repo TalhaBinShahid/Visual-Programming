@@ -1,0 +1,27 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+bin/
+obj/
+TestResults/
+
+# ASP.NET
+*.cache
+*.db
+*.mdf
+*.ldf
+
+# Auto-generated
+*.pdb
+*.dll
+*.log
+FileContentIndex/
+CopilotIndices/
