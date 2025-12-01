@@ -7,27 +7,27 @@
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:models\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|e:\\visual programming\\mvc\\mvc\\models\\post.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|E:\\Visual Programming\\MVC\\MVC\\models\\post.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:models\\post.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|e:\\visual programming\\mvc\\mvc\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|E:\\Visual Programming\\MVC\\MVC\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|e:\\visual programming\\mvc\\mvc\\migrations\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|E:\\Visual Programming\\MVC\\MVC\\migrations\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:migrations\\configuration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|e:\\visual programming\\mvc\\mvc\\migrations\\202511260646337_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|E:\\Visual Programming\\MVC\\MVC\\migrations\\202511260646337_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:migrations\\202511260646337_initialcreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|e:\\visual programming\\mvc\\mvc\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|E:\\Visual Programming\\MVC\\MVC\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|e:\\visual programming\\mvc\\mvc\\views\\home\\loaddata.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "AbsoluteMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|E:\\Visual Programming\\MVC\\MVC\\views\\home\\loaddata.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{BDF8D19A-748A-4945-ACD2-20A89C2AED72}|MVC.csproj|solutionrelative:views\\home\\loaddata.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     }
   ],
@@ -130,7 +130,7 @@
               "RelativeDocumentMoniker": "Models\\AppDbContext.cs",
               "ToolTip": "E:\\Visual Programming\\MVC\\MVC\\Models\\AppDbContext.cs",
               "RelativeToolTip": "Models\\AppDbContext.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAKAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAwAwAAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-11-26T06:21:08.233Z",
               "EditorCaption": ""
