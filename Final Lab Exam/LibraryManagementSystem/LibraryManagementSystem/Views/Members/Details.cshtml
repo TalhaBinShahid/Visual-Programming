@@ -1,0 +1,106 @@
+@model LibraryManagementSystem.Models.Member
+
+@{
+    ViewData["Title"] = "Member Details";
+}
+
+<div class="container">
+    <h1 class="mb-4">
+        <i class="bi bi-info-circle"></i> Member Details
+    </h1>
+
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4>@Model.FullName</h4>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-3">Name</dt>
+                        <dd class="col-sm-9">@Model.FullName</dd>
+
+                        <dt class="col-sm-3">Email</dt>
+                        <dd class="col-sm-9">@Model.Email</dd>
+
+                        <dt class="col-sm-3">Phone</dt>
+                        <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+                        <dt class="col-sm-3">Address</dt>
+                        <dd class="col-sm-9">@Model.Address</dd>
+
+                        <dt class="col-sm-3">Membership Date</dt>
+                        <dd class="col-sm-9">@Model.MembershipDate.ToShortDateString()</dd>
+
+                        <dt class="col-sm-3">Status</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @(Model.IsActive ? "bg-success" : "bg-secondary")">
+                                @(Model.IsActive ? "Active" : "Inactive")
+                            </span>
+                        </dd>
+                    </dl>
+
+                    <div class="mt-3">
+                        <a asp-action="Edit" asp-route-id="@Model.MemberId" class="btn btn-warning">
+                            <i class="bi bi-pencil"></i> Edit
+                        </a>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="bi bi-arrow-left"></i> Back to List
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            @if (Model.IssueRecords != null && Model.IssueRecords.Any())
+            {
+                <div class="card mt-3">
+                    <div class="card-header">
+                        <h5>Borrowing History</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Book</th>
+                                        <th>Issue Date</th>
+                                        <th>Due Date</th>
+                                        <th>Return Date</th>
+                                        <th>Status</th>
+                                        <th>Fine</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var record in Model.IssueRecords.OrderByDescending(r => r.IssueDate))
+                                    {
+                                        <tr>
+                                            <td>@record.Book?.Title</td>
+                                            <td>@record.IssueDate.ToShortDateString()</td>
+                                            <td>@record.DueDate.ToShortDateString()</td>
+                                            <td>@(record.ReturnDate?.ToShortDateString() ?? "-")</td>
+                                            <td>
+                                                <span class="badge bg-@(record.Status == "Returned" ? "success" : record.IsOverdue ? "danger" : "warning")">
+                                                    @record.Status
+                                                </span>
+                                            </td>
+                                            <td>
+                                                @if (record.FineAmount > 0)
+                                                {
+                                                    <span class="badge bg-danger">$@record.FineAmount</span>
+                                                }
+                                                else
+                                                {
+                                                    <span>-</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

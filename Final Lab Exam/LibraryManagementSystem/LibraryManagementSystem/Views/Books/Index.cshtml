@@ -1,0 +1,127 @@
+@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+@{
+    ViewData["Title"] = "Books";
+}
+
+<div class="container" style="animation: fadeIn 0.5s ease;">
+    <div class="d-flex align-items-center mb-4">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 1rem; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+            <i class="bi bi-book" style="font-size: 2rem; color: white;"></i>
+        </div>
+        <h1 style="margin: 0; font-weight: 700; font-size: 2.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Books Library
+        </h1>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="animation: slideInRight 0.5s ease; border-radius: 15px;">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4" style="animation: fadeIn 0.6s ease 0.2s both;">
+        <div class="col-md-6 mb-3">
+            <a asp-action="Create" class="btn btn-primary btn-lg shadow-lg" style="border-radius: 15px; padding: 0.75rem 2rem;">
+                <i class="bi bi-plus-circle me-2"></i> Add New Book
+            </a>
+        </div>
+        <div class="col-md-6">
+            <form asp-action="Index" method="get" class="d-flex">
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" 
+                       class="form-control form-control-lg me-2 shadow-sm" 
+                       placeholder="?? Search by title, author, or ISBN..." 
+                       style="border-radius: 25px 0 0 25px; border: 2px solid #e9ecef; padding: 0.75rem 1.5rem;" />
+                <button type="submit" class="btn btn-outline-secondary btn-lg shadow-sm" style="border-radius: 0 25px 25px 0; padding: 0.75rem 2rem;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-lg" style="border-radius: 20px; animation: fadeIn 0.6s ease 0.3s both; overflow: hidden;">
+        <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+                <table class="table table-hover" style="margin-bottom: 0;">
+                    <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <tr>
+                            <th style="padding: 1.25rem 1.5rem;">
+                                <a asp-action="Index" asp-route-sortOrder="@ViewData["TitleSortParm"]" asp-route-searchString="@ViewData["CurrentFilter"]" style="color: white; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-book-fill"></i> Title <i class="bi bi-arrow-down-up" style="font-size: 0.875rem;"></i>
+                                </a>
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem;">
+                                <a asp-action="Index" asp-route-sortOrder="@ViewData["AuthorSortParm"]" asp-route-searchString="@ViewData["CurrentFilter"]" style="color: white; text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-person-fill"></i> Author <i class="bi bi-arrow-down-up" style="font-size: 0.875rem;"></i>
+                                </a>
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-upc-scan"></i> ISBN
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-building"></i> Publisher
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-calendar-event"></i> Year
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-stack"></i> Available/Total
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-gear-fill"></i> Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr style="transition: all 0.3s ease;">
+                                <td style="padding: 1.25rem 1.5rem; font-weight: 600; color: #495057;">@item.Title</td>
+                                <td style="padding: 1.25rem 1.5rem; color: #6c757d;">@item.Author</td>
+                                <td style="padding: 1.25rem 1.5rem; color: #6c757d; font-family: 'Courier New', monospace;">@item.ISBN</td>
+                                <td style="padding: 1.25rem 1.5rem; color: #6c757d;">@item.Publisher</td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center; color: #6c757d;">@item.PublicationYear</td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    <span class="badge @(item.AvailableCopies > 0 ? "bg-success" : "bg-danger")" style="padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+                                        <i class="bi @(item.AvailableCopies > 0 ? "bi-check-circle" : "bi-x-circle") me-1"></i>
+                                        @item.AvailableCopies / @item.TotalCopies
+                                    </span>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.BookId" class="btn btn-sm btn-info shadow-sm" title="Details" style="border-radius: 10px 0 0 10px; padding: 0.5rem 0.75rem;">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.BookId" class="btn btn-sm btn-warning shadow-sm" title="Edit" style="border-radius: 0; padding: 0.5rem 0.75rem;">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.BookId" class="btn btn-sm btn-danger shadow-sm" title="Delete" style="border-radius: 0 10px 10px 0; padding: 0.5rem 0.75rem;">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center mt-5" style="animation: fadeIn 0.8s ease;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 2rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: white;"></i>
+            </div>
+            <h3 style="color: #6c757d; font-weight: 600; margin-bottom: 1rem;">No books found</h3>
+            <p style="color: #adb5bd; font-size: 1.1rem;">Start by adding your first book to the library.</p>
+            <a asp-action="Create" class="btn btn-primary btn-lg shadow-lg" style="margin-top: 1rem; border-radius: 15px; padding: 0.75rem 2rem;">
+                <i class="bi bi-plus-circle me-2"></i> Add Your First Book
+            </a>
+        </div>
+    }
+</div>

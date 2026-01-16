@@ -1,0 +1,113 @@
+@model LibraryManagementSystem.Models.Book
+
+@{
+    ViewData["Title"] = "Create Book";
+}
+
+<div class="container" style="animation: fadeIn 0.5s ease;">
+    <div class="d-flex align-items-center mb-4">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 1rem; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);">
+            <i class="bi bi-plus-circle" style="font-size: 2rem; color: white;"></i>
+        </div>
+        <h1 style="margin: 0; font-weight: 700; font-size: 2.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Add New Book
+        </h1>
+    </div>
+
+    <div class="row">
+        <div class="col-md-10 offset-md-1">
+            <div class="card shadow-lg" style="border-radius: 20px; animation: fadeIn 0.6s ease 0.2s both; overflow: hidden;">
+                <div class="card-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border: none;">
+                    <h4 style="margin: 0; font-weight: 600;">
+                        <i class="bi bi-book-fill me-2"></i> Book Information
+                    </h4>
+                </div>
+                <div class="card-body" style="padding: 2.5rem;">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="border-radius: 10px;"></div>
+                        
+                        <div class="mb-4" style="animation: slideInLeft 0.6s ease 0.3s both;">
+                            <label asp-for="Title" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="bi bi-bookmark-fill" style="color: #667eea;"></i> <span asp-for="Title"></span>
+                            </label>
+                            <input asp-for="Title" class="form-control form-control-lg shadow-sm" placeholder="Enter book title" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4" style="animation: slideInLeft 0.6s ease 0.4s both;">
+                                <label asp-for="Author" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-person-fill" style="color: #667eea;"></i> <span asp-for="Author"></span>
+                                </label>
+                                <input asp-for="Author" class="form-control form-control-lg shadow-sm" placeholder="Enter author name" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;" />
+                                <span asp-validation-for="Author" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-4" style="animation: slideInRight 0.6s ease 0.4s both;">
+                                <label asp-for="ISBN" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-upc-scan" style="color: #667eea;"></i> <span asp-for="ISBN"></span>
+                                </label>
+                                <input asp-for="ISBN" class="form-control form-control-lg shadow-sm" placeholder="Enter ISBN" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem; font-family: 'Courier New', monospace;" />
+                                <span asp-validation-for="ISBN" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4" style="animation: slideInLeft 0.6s ease 0.5s both;">
+                                <label asp-for="Publisher" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-building" style="color: #667eea;"></i> <span asp-for="Publisher"></span>
+                                </label>
+                                <input asp-for="Publisher" class="form-control form-control-lg shadow-sm" placeholder="Enter publisher" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;" />
+                                <span asp-validation-for="Publisher" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-4" style="animation: slideInRight 0.6s ease 0.5s both;">
+                                <label asp-for="PublicationYear" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-calendar-event" style="color: #667eea;"></i> <span asp-for="PublicationYear"></span>
+                                </label>
+                                <input asp-for="PublicationYear" class="form-control form-control-lg shadow-sm" type="number" placeholder="Enter year" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;" />
+                                <span asp-validation-for="PublicationYear" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-4" style="animation: slideInLeft 0.6s ease 0.6s both;">
+                                <label asp-for="TotalCopies" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-stack" style="color: #667eea;"></i> <span asp-for="TotalCopies"></span>
+                                </label>
+                                <input asp-for="TotalCopies" class="form-control form-control-lg shadow-sm" type="number" placeholder="Enter total copies" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;" />
+                                <span asp-validation-for="TotalCopies" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-4" style="animation: slideInRight 0.6s ease 0.6s both;">
+                                <label asp-for="AvailableCopies" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                    <i class="bi bi-check-circle" style="color: #667eea;"></i> <span asp-for="AvailableCopies"></span>
+                                </label>
+                                <input asp-for="AvailableCopies" class="form-control form-control-lg shadow-sm" type="number" placeholder="Enter available copies" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;" />
+                                <span asp-validation-for="AvailableCopies" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-4" style="animation: fadeIn 0.6s ease 0.7s both;">
+                            <label asp-for="Description" class="form-label" style="font-weight: 600; color: #495057; display: flex; align-items: center; gap: 0.5rem;">
+                                <i class="bi bi-card-text" style="color: #667eea;"></i> <span asp-for="Description"></span>
+                            </label>
+                            <textarea asp-for="Description" class="form-control form-control-lg shadow-sm" rows="4" placeholder="Enter book description" style="border-radius: 10px; border: 2px solid #e9ecef; padding: 0.75rem 1rem;"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="d-grid gap-3 d-md-flex justify-content-md-end" style="animation: fadeIn 0.6s ease 0.8s both;">
+                            <a asp-action="Index" class="btn btn-secondary btn-lg shadow-sm" style="border-radius: 15px; padding: 0.75rem 2rem; font-weight: 600;">
+                                <i class="bi bi-arrow-left me-2"></i> Back to List
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg shadow-lg" style="border-radius: 15px; padding: 0.75rem 2rem; font-weight: 600;">
+                                <i class="bi bi-save me-2"></i> Create Book
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

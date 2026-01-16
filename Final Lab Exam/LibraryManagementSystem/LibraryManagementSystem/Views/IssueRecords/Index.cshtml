@@ -1,0 +1,190 @@
+@model IEnumerable<LibraryManagementSystem.Models.IssueRecord>
+
+@{
+    ViewData["Title"] = "Issue Records";
+}
+
+<div class="container" style="animation: fadeIn 0.5s ease;">
+    <div class="d-flex align-items-center mb-4">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 1rem; box-shadow: 0 4px 15px rgba(245, 87, 108, 0.4);">
+            <i class="bi bi-arrow-left-right" style="font-size: 2rem; color: white;"></i>
+        </div>
+        <h1 style="margin: 0; font-weight: 700; font-size: 2.5rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Issue/Return Records
+        </h1>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="animation: slideInRight 0.5s ease; border-radius: 15px;">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["InfoMessage"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show" role="alert" style="animation: slideInRight 0.5s ease; border-radius: 15px;">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            @TempData["InfoMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert" style="animation: slideInRight 0.5s ease; border-radius: 15px;">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i>
+            @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4" style="animation: fadeIn 0.6s ease 0.2s both;">
+        <div class="col-md-6 mb-3">
+            <a asp-action="Create" class="btn btn-warning btn-lg shadow-lg" style="border-radius: 15px; padding: 0.75rem 2rem;">
+                <i class="bi bi-plus-circle me-2"></i> Issue New Book
+            </a>
+        </div>
+        <div class="col-md-6">
+            <form asp-action="Index" method="get" class="d-flex gap-2">
+                <select name="status" class="form-select form-select-lg shadow-sm" style="border-radius: 15px; border: 2px solid #e9ecef; flex: 1;">
+                    <option value="">?? All Records</option>
+                    <option value="Issued" selected="@(ViewData["StatusFilter"]?.ToString() == "Issued")">?? Issued</option>
+                    <option value="Returned" selected="@(ViewData["StatusFilter"]?.ToString() == "Returned")">? Returned</option>
+                    <option value="Overdue" selected="@(ViewData["StatusFilter"]?.ToString() == "Overdue")">?? Overdue</option>
+                </select>
+                <button type="submit" class="btn btn-outline-secondary btn-lg shadow-sm" style="border-radius: 15px; padding: 0.75rem 1.5rem;">
+                    <i class="bi bi-filter"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-lg" style="border-radius: 20px; animation: fadeIn 0.6s ease 0.3s both; overflow: hidden;">
+        <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+                <table class="table table-hover" style="margin-bottom: 0;">
+                    <thead style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                        <tr>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-book-fill me-2"></i> Book
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-person-fill me-2"></i> Member
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-calendar-check me-2"></i> Issue Date
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-calendar-x me-2"></i> Due Date
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-calendar-event me-2"></i> Return Date
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-flag-fill me-2"></i> Status
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-currency-dollar me-2"></i> Fine
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-gear-fill me-2"></i> Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr class="@(item.IsOverdue && item.Status != "Returned" ? "table-warning" : "")" style="transition: all 0.3s ease;">
+                                <td style="padding: 1.25rem 1.5rem; font-weight: 600; color: #495057;">
+                                    <i class="bi bi-book me-2" style="color: #f5576c;"></i>@item.Book?.Title
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; color: #6c757d;">
+                                    <i class="bi bi-person me-2" style="color: #f5576c;"></i>@item.Member?.FullName
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center; color: #6c757d;">
+                                    <span class="badge bg-light text-dark shadow-sm" style="padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500;">
+                                        @item.IssueDate.ToShortDateString()
+                                    </span>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center; color: #6c757d;">
+                                    <span class="badge bg-light text-dark shadow-sm" style="padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500;">
+                                        @item.DueDate.ToShortDateString()
+                                    </span>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center; color: #6c757d;">
+                                    @if (item.ReturnDate.HasValue)
+                                    {
+                                        <span class="badge bg-success shadow-sm" style="padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500;">
+                                            <i class="bi bi-check me-1"></i>@item.ReturnDate.Value.ToShortDateString()
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-secondary shadow-sm" style="padding: 0.5rem 0.75rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500;">
+                                            <i class="bi bi-dash"></i>
+                                        </span>
+                                    }
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    <span class="badge bg-@(item.Status == "Returned" ? "success" : item.IsOverdue ? "danger" : "warning")" style="padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+                                        <i class="bi @(item.Status == "Returned" ? "bi-check-circle" : item.IsOverdue ? "bi-exclamation-circle" : "bi-clock") me-1"></i>
+                                        @item.Status
+                                        @if (item.IsOverdue && item.Status != "Returned")
+                                        {
+                                            <br /><small>(@item.DaysOverdue days overdue)</small>
+                                        }
+                                    </span>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    @if (item.FineAmount > 0)
+                                    {
+                                        <span class="badge bg-danger shadow-sm" style="padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+                                            <i class="bi bi-currency-dollar me-1"></i>@item.FineAmount
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-light text-muted shadow-sm" style="padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem;">-</span>
+                                    }
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    <div class="btn-group-vertical btn-group-sm" role="group" style="gap: 4px;">
+                                        <a asp-action="Details" asp-route-id="@item.IssueRecordId" class="btn btn-sm btn-info shadow-sm" title="Details" style="border-radius: 10px; padding: 0.375rem 0.75rem;">
+                                            <i class="bi bi-eye-fill me-1"></i> Details
+                                        </a>
+                                        @if (item.Status == "Issued")
+                                        {
+                                            <a asp-action="Return" asp-route-id="@item.IssueRecordId" class="btn btn-sm btn-success shadow-sm" title="Return Book" style="border-radius: 10px; padding: 0.375rem 0.75rem;">
+                                                <i class="bi bi-arrow-return-left me-1"></i> Return
+                                            </a>
+                                        }
+                                        <a asp-action="Edit" asp-route-id="@item.IssueRecordId" class="btn btn-sm btn-warning shadow-sm" title="Edit" style="border-radius: 10px; padding: 0.375rem 0.75rem;">
+                                            <i class="bi bi-pencil-fill me-1"></i> Edit
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center mt-5" style="animation: fadeIn 0.8s ease;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 2rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(245, 87, 108, 0.3);">
+                <i class="bi bi-inbox" style="font-size: 4rem; color: white;"></i>
+            </div>
+            <h3 style="color: #6c757d; font-weight: 600; margin-bottom: 1rem;">No records found</h3>
+            <p style="color: #adb5bd; font-size: 1.1rem;">Start by issuing your first book to a member.</p>
+            <a asp-action="Create" class="btn btn-warning btn-lg shadow-lg" style="margin-top: 1rem; border-radius: 15px; padding: 0.75rem 2rem;">
+                <i class="bi bi-plus-circle me-2"></i> Issue Your First Book
+            </a>
+        </div>
+    }
+</div>

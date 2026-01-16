@@ -1,0 +1,85 @@
+@model LibraryManagementSystem.Models.IssueRecord
+
+@{
+    ViewData["Title"] = "Return Book";
+}
+
+<div class="container">
+    <h1 class="mb-4">
+        <i class="bi bi-arrow-return-left"></i> Return Book
+    </h1>
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <h5>Issue Details</h5>
+        </div>
+        <div class="card-body">
+            <dl class="row">
+                <dt class="col-sm-3">Book</dt>
+                <dd class="col-sm-9">@Model.Book?.Title</dd>
+
+                <dt class="col-sm-3">Member</dt>
+                <dd class="col-sm-9">@Model.Member?.FullName</dd>
+
+                <dt class="col-sm-3">Issue Date</dt>
+                <dd class="col-sm-9">@Model.IssueDate.ToShortDateString()</dd>
+
+                <dt class="col-sm-3">Due Date</dt>
+                <dd class="col-sm-9">
+                    @Model.DueDate.ToShortDateString()
+                    @if (Model.IsOverdue)
+                    {
+                        <span class="badge bg-danger">Overdue</span>
+                    }
+                </dd>
+
+                @if (Model.IsOverdue)
+                {
+                    <dt class="col-sm-3">Days Overdue</dt>
+                    <dd class="col-sm-9">
+                        <span class="badge bg-danger">@Model.DaysOverdue days</span>
+                    </dd>
+
+                    <dt class="col-sm-3">Fine Amount</dt>
+                    <dd class="col-sm-9">
+                        <strong class="text-danger">$@Model.FineAmount</strong>
+                        <small class="text-muted">($5 per day)</small>
+                    </dd>
+                }
+            </dl>
+        </div>
+    </div>
+
+    @if (Model.IsOverdue)
+    {
+        <div class="alert alert-warning" role="alert">
+            <i class="bi bi-exclamation-triangle"></i> 
+            <strong>Overdue Notice:</strong> This book is @Model.DaysOverdue days overdue. A fine of $@Model.FineAmount will be charged.
+        </div>
+    }
+
+    <div class="card">
+        <div class="card-body">
+            <form asp-action="Return" method="post">
+                <input type="hidden" name="id" value="@Model.IssueRecordId" />
+                
+                <div class="mb-3">
+                    <label for="notes" class="form-label">Return Notes (Optional)</label>
+                    <textarea name="notes" class="form-control" rows="3" placeholder="Any notes about the returned book (condition, damages, etc.)...">@Model.Notes</textarea>
+                </div>
+                
+                <div class="alert alert-info" role="alert">
+                    <i class="bi bi-info-circle"></i> 
+                    Confirming this action will mark the book as returned and increase the available copies.
+                </div>
+                
+                <button type="submit" class="btn btn-success">
+                    <i class="bi bi-check-circle"></i> Confirm Return
+                </button>
+                <a asp-action="Index" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Cancel
+                </a>
+            </form>
+        </div>
+    </div>
+</div>

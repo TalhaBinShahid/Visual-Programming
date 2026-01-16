@@ -1,0 +1,139 @@
+@model IEnumerable<LibraryManagementSystem.Models.Member>
+
+@{
+    ViewData["Title"] = "Members";
+}
+
+<div class="container" style="animation: fadeIn 0.5s ease;">
+    <div class="d-flex align-items-center mb-4">
+        <div style="width: 60px; height: 60px; background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%); border-radius: 15px; display: flex; align-items: center; justify-content: center; margin-right: 1rem; box-shadow: 0 4px 15px rgba(11, 163, 96, 0.4);">
+            <i class="bi bi-people" style="font-size: 2rem; color: white;"></i>
+        </div>
+        <h1 style="margin: 0; font-weight: 700; font-size: 2.5rem; background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+            Library Members
+        </h1>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="animation: slideInRight 0.5s ease; border-radius: 15px;">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="row mb-4" style="animation: fadeIn 0.6s ease 0.2s both;">
+        <div class="col-md-4 mb-3">
+            <a asp-action="Create" class="btn btn-success btn-lg shadow-lg" style="border-radius: 15px; padding: 0.75rem 2rem;">
+                <i class="bi bi-plus-circle me-2"></i> Add New Member
+            </a>
+        </div>
+        <div class="col-md-8">
+            <form asp-action="Index" method="get" class="d-flex gap-2">
+                <input type="text" name="searchString" value="@ViewData["CurrentFilter"]" 
+                       class="form-control form-control-lg shadow-sm" 
+                       placeholder="?? Search members..." 
+                       style="border-radius: 15px; border: 2px solid #e9ecef; padding: 0.75rem 1.5rem; flex: 1;" />
+                <select name="isActive" class="form-select form-select-lg shadow-sm" style="border-radius: 15px; border: 2px solid #e9ecef; max-width: 180px;">
+                    <option value="">All Status</option>
+                    <option value="true" selected="@(ViewData["IsActiveFilter"]?.ToString() == "True")">? Active</option>
+                    <option value="false" selected="@(ViewData["IsActiveFilter"]?.ToString() == "False")">? Inactive</option>
+                </select>
+                <button type="submit" class="btn btn-outline-secondary btn-lg shadow-sm" style="border-radius: 15px; padding: 0.75rem 1.5rem;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="card shadow-lg" style="border-radius: 20px; animation: fadeIn 0.6s ease 0.3s both; overflow: hidden;">
+        <div class="card-body" style="padding: 0;">
+            <div class="table-responsive">
+                <table class="table table-hover" style="margin-bottom: 0;">
+                    <thead style="background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%);">
+                        <tr>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-person-fill me-2"></i> Name
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-envelope-fill me-2"></i> Email
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600;">
+                                <i class="bi bi-telephone-fill me-2"></i> Phone
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-calendar-check me-2"></i> Membership Date
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-toggle-on me-2"></i> Status
+                            </th>
+                            <th style="padding: 1.25rem 1.5rem; color: white; font-weight: 600; text-align: center;">
+                                <i class="bi bi-gear-fill me-2"></i> Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr style="transition: all 0.3s ease;">
+                                <td style="padding: 1.25rem 1.5rem; font-weight: 600; color: #495057;">
+                                    <div class="d-flex align-items-center">
+                                        <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 0.75rem; box-shadow: 0 2px 8px rgba(11, 163, 96, 0.3);">
+                                            <span style="color: white; font-weight: 700; font-size: 1.1rem;">@item.FirstName.Substring(0, 1)</span>
+                                        </div>
+                                        @item.FullName
+                                    </div>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; color: #6c757d;">
+                                    <i class="bi bi-envelope me-2" style="color: #0ba360;"></i>@item.Email
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; color: #6c757d;">
+                                    <i class="bi bi-telephone me-2" style="color: #0ba360;"></i>@item.PhoneNumber
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center; color: #6c757d;">
+                                    <span class="badge bg-light text-dark shadow-sm" style="padding: 0.5rem 1rem; border-radius: 10px; font-size: 0.875rem; font-weight: 500;">
+                                        <i class="bi bi-calendar me-1"></i>@item.MembershipDate.ToShortDateString()
+                                    </span>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    <span class="badge @(item.IsActive ? "bg-success" : "bg-secondary")" style="padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; font-weight: 600;">
+                                        <i class="bi @(item.IsActive ? "bi-check-circle" : "bi-x-circle") me-1"></i>
+                                        @(item.IsActive ? "Active" : "Inactive")
+                                    </span>
+                                </td>
+                                <td style="padding: 1.25rem 1.5rem; text-align: center;">
+                                    <div class="btn-group" role="group">
+                                        <a asp-action="Details" asp-route-id="@item.MemberId" class="btn btn-sm btn-info shadow-sm" title="Details" style="border-radius: 10px 0 0 10px; padding: 0.5rem 0.75rem;">
+                                            <i class="bi bi-eye-fill"></i>
+                                        </a>
+                                        <a asp-action="Edit" asp-route-id="@item.MemberId" class="btn btn-sm btn-warning shadow-sm" title="Edit" style="border-radius: 0; padding: 0.5rem 0.75rem;">
+                                            <i class="bi bi-pencil-fill"></i>
+                                        </a>
+                                        <a asp-action="Delete" asp-route-id="@item.MemberId" class="btn btn-sm btn-danger shadow-sm" title="Delete" style="border-radius: 0 10px 10px 0; padding: 0.5rem 0.75rem;">
+                                            <i class="bi bi-trash-fill"></i>
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center mt-5" style="animation: fadeIn 0.8s ease;">
+            <div style="width: 120px; height: 120px; margin: 0 auto 2rem; background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(11, 163, 96, 0.3);">
+                <i class="bi bi-person-x" style="font-size: 4rem; color: white;"></i>
+            </div>
+            <h3 style="color: #6c757d; font-weight: 600; margin-bottom: 1rem;">No members found</h3>
+            <p style="color: #adb5bd; font-size: 1.1rem;">Start by adding your first member to the library.</p>
+            <a asp-action="Create" class="btn btn-success btn-lg shadow-lg" style="margin-top: 1rem; border-radius: 15px; padding: 0.75rem 2rem;">
+                <i class="bi bi-plus-circle me-2"></i> Add Your First Member
+            </a>
+        </div>
+    }
+</div>

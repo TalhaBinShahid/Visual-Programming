@@ -1,0 +1,128 @@
+﻿@{
+    ViewData["Title"] = "Library Management System";
+}
+
+<div class="container mt-4">
+    <div class="text-center mb-5" style="animation: fadeIn 0.8s ease;">
+        <h1 class="display-4" style="font-size: 3rem; margin-bottom: 1rem;">
+            <i class="bi bi-book-half" style="color: #667eea;"></i> Library Management System
+        </h1>
+        <p class="lead" style="font-size: 1.5rem; color: #6c757d;">Manage books, members, and lending records efficiently</p>
+    </div>
+
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert" style="animation: slideInRight 0.5s ease;">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <!-- Statistics Cards with Staggered Animation -->
+    <div class="row mb-5">
+        <div class="col-md-3" style="animation: fadeIn 0.6s ease 0.1s both;">
+            <div class="card text-white bg-primary mb-3 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-body text-center" style="padding: 2rem;">
+                    <i class="bi bi-book-fill" style="font-size: 3rem; opacity: 0.9; display: block; margin-bottom: 1rem; color: white;"></i>
+                    <h5 class="card-title" style="font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: white;">Total Books</h5>
+                    <p class="card-text display-4" style="font-weight: 700; font-size: 2.5rem; margin: 0; color: white;">@ViewBag.TotalBooks</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" style="animation: fadeIn 0.6s ease 0.2s both;">
+            <div class="card text-white bg-success mb-3 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-body text-center" style="padding: 2rem;">
+                    <i class="bi bi-people-fill" style="font-size: 3rem; opacity: 0.9; display: block; margin-bottom: 1rem; color: white;"></i>
+                    <h5 class="card-title" style="font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: white;">Total Members</h5>
+                    <p class="card-text display-4" style="font-weight: 700; font-size: 2.5rem; margin: 0; color: white;">@ViewBag.TotalMembers</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" style="animation: fadeIn 0.6s ease 0.3s both;">
+            <div class="card text-white bg-warning mb-3 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-body text-center" style="padding: 2rem;">
+                    <i class="bi bi-arrow-repeat" style="font-size: 3rem; opacity: 0.9; display: block; margin-bottom: 1rem; color: white;"></i>
+                    <h5 class="card-title" style="font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: white;">Issued Books</h5>
+                    <p class="card-text display-4" style="font-weight: 700; font-size: 2.5rem; margin: 0; color: white;">@ViewBag.IssuedBooks</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3" style="animation: fadeIn 0.6s ease 0.4s both;">
+            <div class="card text-white bg-danger mb-3 shadow-lg" style="border-radius: 20px; overflow: hidden;">
+                <div class="card-body text-center" style="padding: 2rem;">
+                    <i class="bi bi-exclamation-triangle-fill" style="font-size: 3rem; opacity: 0.9; display: block; margin-bottom: 1rem; color: white;"></i>
+                    <h5 class="card-title" style="font-size: 1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: white;">Overdue Books</h5>
+                    <p class="card-text display-4" style="font-weight: 700; font-size: 2.5rem; margin: 0; color: white;">@ViewBag.OverdueBooks</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Section -->
+    <div class="text-center mb-4" style="animation: fadeIn 0.8s ease 0.5s both;">
+        <h2 style="font-weight: 600; color: #495057; margin-bottom: 2rem;">
+            <i class="bi bi-lightning-charge-fill" style="color: #ffc107;"></i> Quick Actions
+        </h2>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" style="animation: slideInLeft 0.6s ease 0.6s both;">
+            <div class="card h-100 shadow-lg" style="border-radius: 20px; transition: all 0.3s ease;">
+                <div class="card-body text-center" style="padding: 2.5rem;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);">
+                        <i class="bi bi-book" style="font-size: 2.5rem; color: white;"></i>
+                    </div>
+                    <h5 class="card-title" style="font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; color: #667eea;">Books</h5>
+                    <p class="card-text" style="color: #6c757d; margin-bottom: 1.5rem;">Manage your library's book collection</p>
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "Books")" class="btn btn-primary btn-lg" style="border-radius: 15px; font-weight: 600;">
+                            <i class="bi bi-grid-fill me-2"></i>View Books
+                        </a>
+                        <a href="@Url.Action("Create", "Books")" class="btn btn-outline-primary btn-lg" style="border-radius: 15px; font-weight: 600;">
+                            <i class="bi bi-plus-circle me-2"></i>Add Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4" style="animation: fadeIn 0.6s ease 0.7s both;">
+            <div class="card h-100 shadow-lg" style="border-radius: 20px; transition: all 0.3s ease;">
+                <div class="card-body text-center" style="padding: 2.5rem;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #0ba360 0%, #3cba92 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(11, 163, 96, 0.4);">
+                        <i class="bi bi-people" style="font-size: 2.5rem; color: white;"></i>
+                    </div>
+                    <h5 class="card-title" style="font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; color: #0ba360;">Members</h5>
+                    <p class="card-text" style="color: #6c757d; margin-bottom: 1.5rem;">Manage library members and registrations</p>
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "Members")" class="btn btn-success btn-lg" style="border-radius: 15px; font-weight: 600;">
+                            <i class="bi bi-grid-fill me-2"></i>View Members
+                        </a>
+                        <a href="@Url.Action("Create", "Members")" class="btn btn-outline-success btn-lg" style="border-radius: 15px; font-weight: 600;">
+                            <i class="bi bi-plus-circle me-2"></i>Add Member
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4" style="animation: slideInRight 0.6s ease 0.8s both;">
+            <div class="card h-100 shadow-lg" style="border-radius: 20px; transition: all 0.3s ease;">
+                <div class="card-body text-center" style="padding: 2.5rem;">
+                    <div style="width: 80px; height: 80px; margin: 0 auto 1.5rem; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);">
+                        <i class="bi bi-arrow-left-right" style="font-size: 2.5rem; color: white;"></i>
+                    </div>
+                    <h5 class="card-title" style="font-weight: 700; font-size: 1.5rem; margin-bottom: 1rem; color: #f5576c;">Issue/Return</h5>
+                    <p class="card-text" style="color: #6c757d; margin-bottom: 1.5rem;">Issue and return books to members</p>
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Index", "IssueRecords")" class="btn btn-warning btn-lg" style="border-radius: 15px; font-weight: 600;">
+                            <i class="bi bi-grid-fill me-2"></i>View Records
+                        </a>
+                        <a href="@Url.Action("Create", "IssueRecords")" class="btn btn-outline-warning btn-lg" style="border-radius: 15px; font-weight: 600;">
+                            <i class="bi bi-plus-circle me-2"></i>Issue Book
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
